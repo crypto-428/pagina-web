@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Elena Valdés — Dietología y Nutrición Clínica</title>
+  <meta name="description" content="Nutrición clínica basada en evidencia, adaptada a tu vida real. Consulta médica en dietología presencial y online con la Dra. Elena Valdés." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              DEFAULT: '#2F5D50',
+              dark: '#23473D',
+              light: '#3E7565',
+              soft: '#F2F7F5',
+              muted: '#DDEAE4'
+            },
+            cream: '#FAF9F6',
+            terracotta: {
+              DEFAULT: '#D4836A',
+              dark: '#BE6E55',
+              soft: '#F9EFEA'
+            },
+            charcoal: '#1F2D28'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'soft': '0 10px 35px -10px rgba(31, 45, 40, 0.08)',
+            'card': '0 4px 20px -2px rgba(47, 93, 80, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animaciones suaves de aparición al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transición suave para el acordeón FAQ */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-sage/20 selection:text-sage-dark overflow-x-hidden">
+
+  <!-- ==================== NAVEGACIÓN FIJA (STICKY NAVBAR) ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sage/10 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo SVG minimalista -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-sage flex items-center justify-center text-cream shadow-sm group-hover:bg-sage-dark transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21c0-6 4-10 9-11-1 5-5 9-9 11Z" />
+              <path d="M12 21c0-6-4-10-9-11 1 5 5 9 9 11Z" />
+              <path d="M12 21V3" />
+              <circle cx="12" cy="6" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif text-lg sm:text-xl font-semibold text-charcoal tracking-tight">Dra. Elena Valdés</span>
+            <span class="block text-[11px] sm:text-xs uppercase tracking-widest text-sage font-medium">Dietología Clínica</span>
+          </div>
+        </a>
+
+        <!-- Enlaces de escritorio -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal/80" aria-label="Navegación principal">
+          <a href="#inicio" class="hover:text-sage transition-colors">Inicio</a>
+          <a href="#sobre-mi" class="hover:text-sage transition-colors">Sobre mí</a>
+          <a href="#servicios" class="hover:text-sage transition-colors">Servicios</a>
+          <a href="#metodologia" class="hover:text-sage transition-colors">Metodología</a>
+          <a href="#calculadora" class="hover:text-sage transition-colors">Calculadora</a>
+          <a href="#faq" class="hover:text-sage transition-colors">FAQ</a>
+          <a href="#contacto" class="hover:text-sage transition-colors">Contacto</a>
+        </nav>
+
+        <!-- Botón CTA y menú móvil -->
+        <div class="flex items-center gap-3">
+          <a href="#contacto" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-cream text-sm font-semibold hover:bg-sage-dark transition-all shadow-sm hover:shadow">
+            <span>Agendar Cita</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-charcoal hover:bg-sage-soft focus:outline-none focus:ring-2 focus:ring-sage/30" aria-label="Abrir menú de navegación" aria-expanded="false">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú móvil desplegable -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-cream border-t border-sage/10 shadow-lg">
+      <div class="px-4 pt-3 pb-6 space-y-1.5">
+        <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sage-soft hover:text-sage">Inicio</a>
+        <a href="#sobre-mi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sage-soft hover:text-sage">Sobre mí</a>
+        <a href="#servicios" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sage-soft hover:text-sage">Servicios</a>
+        <a href="#metodologia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sage-soft hover:text-sage">Metodología</a>
+        <a href="#calculadora" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sage-soft hover:text-sage">Calculadora</a>
+        <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sage-soft hover:text-sage">Preguntas Frecuentes</a>
+        <a href="#contacto" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-sage-soft hover:text-sage">Contacto</a>
+        <div class="pt-3 px-2">
+          <a href="#contacto" class="mobile-link flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-sage text-cream font-semibold hover:bg-sage-dark transition-colors">
+            Agendar Cita
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="inicio" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+      <!-- Fondo decorativo sutil -->
+      <div class="absolute top-0 right-0 -z-10 w-full lg:w-1/2 h-full bg-sage-soft/70 lg:rounded-bl-[5rem]" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Columna de texto -->
+          <div class="lg:col-span-7 space-y-7 reveal">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-terracotta-soft border border-terracotta/25 text-terracotta-dark text-xs sm:text-sm font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              Medicina · Dietología y Nutrición Clínica
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-semibold text-charcoal leading-[1.12] tracking-tight">
+              Nutrición clínica basada en evidencia, <span class="text-sage italic font-medium">adaptada a tu vida real</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-charcoal/75 leading-relaxed max-w-2xl">
+              Acompañamiento médico cercano y personalizado para mejorar tu salud metabólica, digestiva y tu relación con la alimentación. Sin dietas restrictivas, sin culpas y con respaldo científico.
+            </p>
+
+            <!-- Botones CTA -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-sage text-cream font-semibold text-base hover:bg-sage-dark transition-all shadow-soft hover:-translate-y-0.5">
+                <span>Solicitar primera consulta</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </a>
+              <a href="#servicios" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white text-sage font-semibold text-base border border-sage/20 hover:border-sage/40 hover:bg-sage-soft/50 transition-all">
+                Conocer servicios
+              </a>
+            </div>
+
+            <!-- Insignias de confianza -->
+            <div class="grid sm:grid-cols-3 gap-4 pt-6 border-t border-sage/10">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center text-sage shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-medium text-charcoal/85">Consulta Presencial y Online</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center text-sage shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-medium text-charcoal/85">Enfoque Basado en Evidencia</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-sage-soft flex items-center justify-center text-sage shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-medium text-charcoal/85">Planes 100% Personalizados</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Composición visual SVG elegante (sin dependencias externas) -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-sage/10">
+              <!-- Ilustración vectorial clínica y botánica -->
+              <div class="relative rounded-2xl bg-sage-soft p-6 overflow-hidden">
+                <svg class="w-full h-auto max-h-80" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración clínica de nutrición equilibrada y bienestar">
+                  <!-- Formas orgánicas de fondo -->
+                  <circle cx="320" cy="80" r="90" fill="#DDEAE4" fill-opacity="0.7" />
+                  <circle cx="95" cy="270" r="75" fill="#F9EFEA" />
+
+                  <!-- Plato equilibrado minimalista -->
+                  <circle cx="210" cy="175" r="102" fill="#FFFFFF" stroke="#2F5D50" stroke-width="2" stroke-opacity="0.18" />
+                  <circle cx="210" cy="175" r="84" fill="#FAF9F6" stroke="#2F5D50" stroke-width="1.5" stroke-dasharray="5 5" stroke-opacity="0.35" />
+
+                  <!-- Divisiones del plato saludable -->
+                  <path d="M210 91V259" stroke="#2F5D50" stroke-width="1.5" stroke-opacity="0.2" />
+                  <path d="M210 175H294" stroke="#2F5D50" stroke-width="1.5" stroke-opacity="0.2" />
+
+                  <!-- Sección Vegetales (hojas estilizadas) -->
+                  <path d="M168 135C148 145 142 172 155 196C174 192 188 168 184 145C182 138 175 132 168 135Z" fill="#2F5D50" fill-opacity="0.88" />
+                  <path d="M158 192C164 174 171 157 175 142" stroke="#FAF9F6" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M174 198C164 210 165 224 177 230C188 225 194 210 189 199C186 194 178 194 174 198Z" fill="#3E7565" fill-opacity="0.75" />
+
+                  <!-- Sección Proteína saludable (acento terracota) -->
+                  <rect x="228" y="122" width="44" height="34" rx="14" fill="#D4836A" fill-opacity="0.85" />
+                  <path d="M238 139H262" stroke="#FAF9F6" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Sección Granos integrales y energía -->
+                  <circle cx="242" cy="206" r="14" fill="#2F5D50" fill-opacity="0.22" />
+                  <circle cx="264" cy="216" r="10" fill="#D4836A" fill-opacity="0.45" />
+                  <circle cx="235" cy="226" r="8" fill="#2F5D50" fill-opacity="0.4" />
+
+                  <!-- Detalle de estetoscopio / pulso médico sutil arriba -->
+                  <path d="M40 72H95L108 48L124 92L138 64L148 72H185" stroke="#2F5D50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.7" />
+                  <circle cx="185" cy="72" r="4" fill="#D4836A" />
+
+                  <!-- Etiquetas minimalistas dentro del gráfico -->
+                  <rect x="28" y="255" width="136" height="44" rx="12" fill="#FFFFFF" />
+                  <circle cx="48" cy="277" r="7" fill="#2F5D50" />
+                  <text x="64" y="274" fill="#1F2D28" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Evaluación Clínica</text>
+                  <text x="64" y="288" fill="#2F5D50" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">Analítica y hábitos</text>
+
+                  <rect x="252" y="34" width="142" height="44" rx="12" fill="#FFFFFF" />
+                  <circle cx="272" cy="56" r="7" fill="#D4836A" />
+                  <text x="288" y="53" fill="#1F2D28" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Sin Restricciones</text>
+                  <text x="288" y="67" fill="#2F5D50" font-size="9.5" font-family="Plus Jakarta Sans, sans-serif">Sostenible a largo plazo</text>
+                </svg>
+              </div>
+
+              <!-- Tarjeta inferior de resumen -->
+              <div class="mt-5 flex items-center justify-between gap-4 px-2">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-sage font-semibold">Primera consulta</p>
+                  <p class="text-sm font-medium text-charcoal">60 min · Evaluación integral + plan inicial</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-sage-soft text-sage text-xs font-semibold shrink-0">
+                  Cupos disponibles
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SOBRE LA DRA. ELENA VALDÉS ==================== -->
+    <section id="sobre-mi" class="py-20 lg:py-28 bg-white border-y border-sage/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Tarjeta de perfil editorial -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative rounded-3xl bg-sage-soft p-8 border border-sage/15">
+              <!-- Retrato editorial SVG estilizado -->
+              <div class="aspect-[4/4] rounded-2xl bg-cream border border-sage/10 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+                <div class="w-28 h-28 rounded-full bg-sage text-cream flex items-center justify-center font-serif text-4xl font-semibold shadow-md mb-4">
+                  EV
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal">Dra. Elena Valdés</h3>
+                <p class="text-sm text-sage font-medium mt-1">Médica Practicante en Dietología y Nutrición Clínica</p>
+                <div class="mt-5 flex flex-wrap justify-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-sage-soft text-sage text-xs font-medium">Medicina General</span>
+                  <span class="px-3 py-1 rounded-full bg-terracotta-soft text-terracotta-dark text-xs font-medium">Dietología Clínica</span>
+                  <span class="px-3 py-1 rounded-full bg-sage-soft text-sage text-xs font-medium">Salud Metabólica</span>
+                </div>
+              </div>
+
+              <div class="mt-6 bg-white rounded-2xl p-5 shadow-card border border-sage/10">
+                <p class="font-serif italic text-charcoal/90 text-sm sm:text-base leading-relaxed">
+                  “Comer bien no debería sentirse como un castigo ni como una lista interminable de prohibiciones. Mi labor es traducir la ciencia médica en hábitos posibles para tu día a día.”
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historia y filosofía -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <span class="text-xs uppercase tracking-widest text-terracotta-dark font-semibold">Sobre mí</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal leading-tight">
+              Acompañamiento médico riguroso, humano y libre de culpas
+            </h2>
+            <p class="text-charcoal/75 leading-relaxed">
+              Soy médica practicante con enfoque en <strong>dietología y nutrición clínica</strong>. A lo largo de mi formación y práctica clínica comprobé que las dietas extremas no solo fracasan a mediano plazo, sino que deterioran la salud física y emocional de los pacientes.
+            </p>
+            <p class="text-charcoal/75 leading-relaxed">
+              En consulta integramos tu historia clínica, analíticas de laboratorio, síntomas digestivos, horarios y preferencias culturales para construir una pauta alimentaria realista. El objetivo es que entiendas tu cuerpo y ganes autonomía duradera.
+            </p>
+
+            <!-- 3 tarjetas de hitos clave -->
+            <div class="grid sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-5 rounded-2xl bg-cream border border-sage/10 hover:border-sage/30 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                </div>
+                <h3 class="font-semibold text-charcoal text-sm">Evaluación médica integral</h3>
+                <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">Revisión de analíticas, antecedentes y medicación actual.</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-cream border border-sage/10 hover:border-sage/30 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-terracotta-soft text-terracotta-dark flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <h3 class="font-semibold text-charcoal text-sm">Educación alimentaria</h3>
+                <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">Herramientas prácticas para decidir con tranquilidad fuera de consulta.</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-cream border border-sage/10 hover:border-sage/30 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage flex items-center justify-center mb-3">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+                <h3 class="font-semibold text-charcoal text-sm">Acompañamiento continuo</h3>
+                <p class="text-xs text-charcoal/70 mt-1.5 leading-relaxed">Ajustes progresivos según tu evolución clínica y estilo de vida.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SERVICIOS Y ÁREAS DE ATENCIÓN ==================== -->
+    <section id="servicios" class="py-20 lg:py-28 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+          <span class="text-xs uppercase tracking-widest text-terracotta-dark font-semibold">Áreas de atención</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">
+            Servicios de Dietología y Nutrición Clínica
+          </h2>
+          <p class="text-charcoal/75 mt-3">
+            Cada plan se diseña según tu diagnóstico, tus gustos y tus tiempos. Selecciona un área para solicitar cita directamente.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Servicio 1 -->
+          <article class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sage-soft text-sage flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal">Dietología Clínica y Metabolismo</h3>
+              <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+                Abordaje médico-nutricional para diabetes tipo 2, resistencia a la insulina, colesterol elevado, triglicéridos, hígado graso e hipertensión arterial.
+              </p>
+            </div>
+            <button type="button" onclick="selectService('Dietología Clínica y Metabolismo')" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-terracotta-dark transition-colors group">
+              <span>Consultar por esta área</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-terracotta-soft text-terracotta-dark flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal">Salud Digestiva</h3>
+              <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+                Manejo estructurado de síndrome de intestino irritable, distensión abdominal, reflujo, celiaquía, intolerancias alimentarias y cuidado de la microbiota.
+              </p>
+            </div>
+            <button type="button" onclick="selectService('Salud Digestiva')" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-terracotta-dark transition-colors group">
+              <span>Consultar por esta área</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sage-soft text-sage flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal">Manejo Saludable del Peso y Composición Corporal</h3>
+              <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+                Pérdida de grasa o ganancia de masa muscular respetuosa con tu metabolismo, priorizando saciedad, energía y preservación muscular.
+              </p>
+            </div>
+            <button type="button" onclick="selectService('Manejo Saludable del Peso y Composición Corporal')" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-terracotta-dark transition-colors group">
+              <span>Consultar por esta área</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-terracotta-soft text-terracotta-dark flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal">Salud Femenina y Hormonal</h3>
+              <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+                Soporte dietético específico en síndrome de ovario poliquístico (SOP), fertilidad, embarazo, lactancia, perimenopausia y menopausia.
+              </p>
+            </div>
+            <button type="button" onclick="selectService('Salud Femenina y Hormonal')" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-terracotta-dark transition-colors group">
+              <span>Consultar por esta área</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+          </article>
+
+          <!-- Servicio 5 -->
+          <article class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sage-soft text-sage flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal">Nutrición Deportiva y Energía</h3>
+              <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+                Estrategias de alimentación, hidratación y recuperación para personas activas y deportistas amateur que buscan rendir mejor sin fatiga.
+              </p>
+            </div>
+            <button type="button" onclick="selectService('Nutrición Deportiva y Energía')" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-terracotta-dark transition-colors group">
+              <span>Consultar por esta área</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+          </article>
+
+          <!-- Servicio 6 -->
+          <article class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-terracotta-soft text-terracotta-dark flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal">Reeducación de Hábitos Alimentarios</h3>
+              <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+                Organización semanal de compras, lectura de etiquetas, manejo del apetito emocional y construcción de una relación tranquila con la comida.
+              </p>
+            </div>
+            <button type="button" onclick="selectService('Reeducación de Hábitos Alimentarios')" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-terracotta-dark transition-colors group">
+              <span>Consultar por esta área</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. METODOLOGÍA EN 4 PASOS ==================== -->
+    <section id="metodologia" class="py-20 lg:py-28 bg-sage-soft border-y border-sage/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+          <span class="text-xs uppercase tracking-widest text-terracotta-dark font-semibold">Cómo trabajamos</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">
+            Un proceso claro, paso a paso
+          </h2>
+          <p class="text-charcoal/75 mt-3">
+            Desde la primera entrevista clínica hasta que te sientas completamente seguro gestionando tu alimentación.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Paso 1 -->
+          <div class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 relative">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-sage text-cream font-serif text-lg font-semibold mb-5">01</span>
+            <h3 class="font-serif text-lg font-semibold text-charcoal">Historia clínica y analítica</h3>
+            <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+              Evaluamos tus antecedentes médicos, análisis de sangre, síntomas, rutina diaria y relación actual con la comida.
+            </p>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 relative">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-sage text-cream font-serif text-lg font-semibold mb-5">02</span>
+            <h3 class="font-serif text-lg font-semibold text-charcoal">Plan dietético personalizado</h3>
+            <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+              Recibes una guía flexible con opciones de comidas reales, recetas prácticas y alternativas para comer fuera de casa.
+            </p>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 relative">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-sage text-cream font-serif text-lg font-semibold mb-5">03</span>
+            <h3 class="font-serif text-lg font-semibold text-charcoal">Seguimiento y ajustes</h3>
+            <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+              Revisamos tus avances, resolvemos obstáculos reales y adaptamos el plan a tus cambios de horario, viajes o metas.
+            </p>
+          </div>
+
+          <!-- Paso 4 -->
+          <div class="reveal bg-white rounded-3xl p-7 shadow-card border border-sage/10 relative">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-terracotta text-white font-serif text-lg font-semibold mb-5">04</span>
+            <h3 class="font-serif text-lg font-semibold text-charcoal">Hábitos sostenibles</h3>
+            <p class="text-sm text-charcoal/75 mt-2.5 leading-relaxed">
+              Consolidamos aprendizajes para que mantengas tus resultados de salud a largo plazo sin depender de dietas estrictas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CALCULADORA DE ORIENTACIÓN NUTRICIONAL ==================== -->
+    <section id="calculadora" class="py-20 lg:py-28 bg-cream">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+          <span class="text-xs uppercase tracking-widest text-terracotta-dark font-semibold">Herramienta Interactiva</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">
+            Calculadora de Orientación Nutricional
+          </h2>
+          <p class="text-charcoal/75 mt-3">
+            Estima tu Índice de Masa Corporal (IMC) y tu requerimiento calórico diario orientativo mediante la ecuación clínica de Mifflin-St Jeor.
+          </p>
+        </div>
+
+        <div class="reveal bg-white rounded-3xl shadow-soft border border-sage/10 overflow-hidden">
+          <div class="grid lg:grid-cols-12">
+            <!-- Formulario de entrada -->
+            <form id="calc-form" class="lg:col-span-7 p-6 sm:p-10 space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="calc-sex" class="block text-sm font-semibold text-charcoal mb-1.5">Sexo biológico</label>
+                  <select id="calc-sex" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage">
+                    <option value="female">Femenino</option>
+                    <option value="male">Masculino</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="calc-age" class="block text-sm font-semibold text-charcoal mb-1.5">Edad (años)</label>
+                  <input id="calc-age" type="number" min="15" max="100" value="32" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="calc-weight" class="block text-sm font-semibold text-charcoal mb-1.5">Peso (kg)</label>
+                  <input id="calc-weight" type="number" min="30" max="250" step="0.1" value="65" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
+                </div>
+                <div>
+                  <label for="calc-height" class="block text-sm font-semibold text-charcoal mb-1.5">Altura (cm)</label>
+                  <input id="calc-height" type="number" min="120" max="230" value="166" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
+                </div>
+              </div>
+
+              <div>
+                <label for="calc-activity" class="block text-sm font-semibold text-charcoal mb-1.5">Nivel de actividad física</label>
+                <select id="calc-activity" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage">
+                  <option value="1.2">Sedentario (poco o nada de ejercicio)</option>
+                  <option value="1.375" selected>Ligero (ejercicio suave 1–3 días/semana)</option>
+                  <option value="1.55">Moderado (ejercicio moderado 3–5 días/semana)</option>
+                  <option value="1.725">Activo (entrenamiento intenso 6–7 días/semana)</option>
+                  <option value="1.9">Muy activo (actividad física diaria muy exigente)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-sage text-cream font-semibold hover:bg-sage-dark transition-all shadow-sm">
+                Calcular orientación
+              </button>
+            </form>
+
+            <!-- Panel de resultados -->
+            <div class="lg:col-span-5 bg-sage-soft p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-sage/10">
+              <div class="space-y-6">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-sage font-semibold">Resultado estimado</p>
+                  <div class="mt-3 grid grid-cols-2 gap-4">
+                    <div class="bg-white rounded-2xl p-4 border border-sage/10">
+                      <span class="text-xs text-charcoal/65 block">IMC estimado</span>
+                      <span id="res-bmi" class="font-serif text-3xl font-semibold text-charcoal mt-1 block">23.6</span>
+                      <span id="res-bmi-cat" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-soft text-sage">Peso saludable</span>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-sage/10">
+                      <span class="text-xs text-charcoal/65 block">Gasto diario aprox.</span>
+                      <span id="res-kcal" class="font-serif text-3xl font-semibold text-sage mt-1 block">1,920</span>
+                      <span class="text-xs text-charcoal/60 block mt-1">kcal / día</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Barra indicadora visual de IMC -->
+                <div>
+                  <div class="flex justify-between text-[11px] font-medium text-charcoal/70 mb-2">
+                    <span>Bajo peso</span>
+                    <span>Saludable</span>
+                    <span>Sobrepeso</span>
+                    <span>Obesidad</span>
+                  </div>
+                  <div class="relative h-3 rounded-full overflow-hidden flex bg-white border border-sage/10">
+                    <div class="w-[22%] bg-sky-300/80"></div>
+                    <div class="w-[28%] bg-sage/80"></div>
+                    <div class="w-[22%] bg-amber-300/85"></div>
+                    <div class="w-[28%] bg-terracotta/90"></div>
+                  </div>
+                  <!-- Marcador dinámico -->
+                  <div class="relative h-4 mt-1">
+                    <div id="bmi-marker" class="absolute top-0 -translate-x-1/2 transition-all duration-500" style="left: 42%;">
+                      <div class="w-3 h-3 rounded-full bg-charcoal border-2 border-white shadow"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Aviso médico obligatorio -->
+                <div class="bg-white/80 rounded-2xl p-4 border border-terracotta/25 flex gap-3 items-start">
+                  <svg class="w-5 h-5 text-terracotta-dark shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <p class="text-xs text-charcoal/75 leading-relaxed">
+                    <strong>Aviso orientativo:</strong> Estos valores son una estimación general y no distinguen entre masa muscular y masa grasa. No sustituyen una valoración médica presencial ni una analítica clínica.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TESTIMONIOS Y PREGUNTAS FRECUENTES (FAQ) ==================== -->
+    <section class="py-20 lg:py-28 bg-white border-y border-sage/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+        <!-- Testimonios -->
+        <div>
+          <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+            <span class="text-xs uppercase tracking-widest text-terracotta-dark font-semibold">Experiencias de pacientes</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">
+              Cambios reales y sostenibles
+            </h2>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <figure class="reveal bg-cream rounded-3xl p-7 border border-sage/10 flex flex-col justify-between">
+              <blockquote class="text-sm text-charcoal/80 leading-relaxed">
+                “Llegué con colesterol alto y cansancio constante. La Dra. Elena me explicó cada análisis con calma y diseñó un plan que encaja con mis horarios de oficina. En 4 meses mis analíticas mejoraron notablemente.”
+              </blockquote>
+              <figcaption class="mt-6 pt-4 border-t border-sage/10 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-sage-soft text-sage font-semibold flex items-center justify-center text-sm">MC</div>
+                <div>
+                  <p class="text-sm font-semibold text-charcoal">Mariana C.</p>
+                  <p class="text-xs text-charcoal/60">Consulta metabólica · Online</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="reveal bg-cream rounded-3xl p-7 border border-sage/10 flex flex-col justify-between">
+              <blockquote class="text-sm text-charcoal/80 leading-relaxed">
+                “Después de años sufriendo distensión abdominal y probando restricciones por mi cuenta, por fin entendí qué me sentaba mal sin eliminar grupos enteros de alimentos. Su trato es súper cercano.”
+              </blockquote>
+              <figcaption class="mt-6 pt-4 border-t border-sage/10 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-terracotta-soft text-terracotta-dark font-semibold flex items-center justify-center text-sm">JR</div>
+                <div>
+                  <p class="text-sm font-semibold text-charcoal">Javier R.</p>
+                  <p class="text-xs text-charcoal/60">Salud digestiva · Presencial</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="reveal bg-cream rounded-3xl p-7 border border-sage/10 flex flex-col justify-between">
+              <blockquote class="text-sm text-charcoal/80 leading-relaxed">
+                “Lo que más valoro es que nunca me sentí juzgada. Aprendí a armar mis platos, a organizar mi semana y hoy disfruto comer sin ansiedad ni culpa.”
+              </blockquote>
+              <figcaption class="mt-6 pt-4 border-t border-sage/10 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-sage-soft text-sage font-semibold flex items-center justify-center text-sm">LS</div>
+                <div>
+                  <p class="text-sm font-semibold text-charcoal">Lucía S.</p>
+                  <p class="text-xs text-charcoal/60">Reeducación alimentaria · Online</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Preguntas Frecuentes (FAQ) -->
+        <div id="faq" class="max-w-3xl mx-auto scroll-mt-24">
+          <div class="text-center mb-10 reveal">
+            <span class="text-xs uppercase tracking-widest text-terracotta-dark font-semibold">Preguntas Frecuentes</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">
+              Resolvemos tus dudas antes de comenzar
+            </h2>
+          </div>
+
+          <div class="space-y-4 reveal">
+            <!-- FAQ 1 -->
+            <div class="faq-item bg-cream rounded-2xl border border-sage/15 overflow-hidden" data-open="true">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-semibold text-charcoal hover:text-sage transition-colors">
+                <span>¿Qué debo llevar a la primera consulta?</span>
+                <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-charcoal/75 leading-relaxed">
+                  Si cuentas con análisis de sangre recientes (de los últimos 6 a 12 meses), informes médicos o una lista de la medicación y suplementos que tomas actualmente, tráelos o envíalos antes de la cita. Si no tienes analíticas recientes, no te preocupes: en consulta valoraremos si es útil solicitar alguna.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item bg-cream rounded-2xl border border-sage/15 overflow-hidden" data-open="false">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-semibold text-charcoal hover:text-sage transition-colors">
+                <span>¿Atiende por videollamada?</span>
+                <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-charcoal/75 leading-relaxed">
+                  Sí. Ofrecemos consulta online por videollamada con la misma duración, rigor clínico y material personalizado que la consulta presencial. Es ideal si tienes horarios ajustados, viajas con frecuencia o resides en otra ciudad.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item bg-cream rounded-2xl border border-sage/15 overflow-hidden" data-open="false">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-semibold text-charcoal hover:text-sage transition-colors">
+                <span>¿El plan incluye recetas prácticas?</span>
+                <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-charcoal/75 leading-relaxed">
+                  Sí. Tu plan incluye ideas de desayunos, comidas, cenas y snacks rápidos adaptados a tu nivel de cocina, presupuesto y preferencias, además de una lista de compras orientativa para ahorrarte tiempo.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item bg-cream rounded-2xl border border-sage/15 overflow-hidden" data-open="false">
+              <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-semibold text-charcoal hover:text-sage transition-colors">
+                <span>¿Qué diferencia hay con una dieta genérica de internet?</span>
+                <svg class="faq-icon w-5 h-5 text-sage shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="faq-content">
+                <div class="faq-inner px-5 sm:px-6 pb-5 sm:pb-6 text-sm text-charcoal/75 leading-relaxed">
+                  Una dieta genérica ignora tu estado metabólico, tus síntomas digestivos, tu medicación y tu estilo de vida. En dietología clínica partimos de tu historia médica individual y te enseñamos a construir hábitos flexibles que puedas sostener en el tiempo.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. RESERVA DE CITA Y CONTACTO ==================== -->
+    <section id="contacto" class="py-20 lg:py-28 bg-sage-soft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14 reveal">
+          <span class="text-xs uppercase tracking-widest text-terracotta-dark font-semibold">Agenda tu consulta</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-2">
+            Reserva tu primera cita
+          </h2>
+          <p class="text-charcoal/75 mt-3">
+            Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas hábiles para confirmar fecha y horario.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Formulario de reserva -->
+          <form id="booking-form" novalidate class="reveal lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-sage/10 space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="book-name" class="block text-sm font-semibold text-charcoal mb-1.5">Nombre completo *</label>
+                <input id="book-name" type="text" required placeholder="Ej. Laura Gómez" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
+              </div>
+              <div>
+                <label for="book-email" class="block text-sm font-semibold text-charcoal mb-1.5">Correo electrónico *</label>
+                <input id="book-email" type="email" required placeholder="nombre@correo.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="book-phone" class="block text-sm font-semibold text-charcoal mb-1.5">Teléfono / WhatsApp *</label>
+                <input id="book-phone" type="tel" required placeholder="+34 600 000 000" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage" />
+              </div>
+              <div>
+                <label for="book-mode" class="block text-sm font-semibold text-charcoal mb-1.5">Modalidad de consulta *</label>
+                <select id="book-mode" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage">
+                  <option value="Online (Videollamada)">Online (Videollamada)</option>
+                  <option value="Presencial en consultorio">Presencial en consultorio</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="book-area" class="block text-sm font-semibold text-charcoal mb-1.5">Área de consulta *</label>
+                <select id="book-area" required class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage">
+                  <option value="Dietología Clínica y Metabolismo">Dietología Clínica y Metabolismo</option>
+                  <option value="Salud Digestiva">Salud Digestiva</option>
+                  <option value="Manejo Saludable del Peso y Composición Corporal">Manejo Saludable del Peso y Composición Corporal</option>
+                  <option value="Salud Femenina y Hormonal">Salud Femenina y Hormonal</option>
+                  <option value="Nutrición Deportiva y Energía">Nutrición Deportiva y Energía</option>
+                  <option value="Reeducación de Hábitos Alimentarios">Reeducación de Hábitos Alimentarios</option>
+                </select>
+              </div>
+              <div>
+                <label for="book-time" class="block text-sm font-semibold text-charcoal mb-1.5">Franja horaria preferida</label>
+                <select id="book-time" class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage">
+                  <option value="Mañana (09:00 – 13:00)">Mañana (09:00 – 13:00)</option>
+                  <option value="Tarde (15:00 – 19:30)">Tarde (15:00 – 19:30)</option>
+                  <option value="Indistinto">Indistinto</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="book-message" class="block text-sm font-semibold text-charcoal mb-1.5">Cuéntanos brevemente tu objetivo o motivo de consulta</label>
+              <textarea id="book-message" rows="4" placeholder="Opcional: puedes mencionar si tienes analíticas recientes o algún objetivo específico..." class="w-full px-4 py-3 rounded-xl bg-cream border border-sage/20 text-charcoal focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage resize-y"></textarea>
+            </div>
+
+            <!-- Mensaje de error inline -->
+            <div id="form-error" class="hidden p-3.5 rounded-xl bg-terracotta-soft border border-terracotta/40 text-terracotta-dark text-sm font-medium"></div>
+
+            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-full bg-sage text-cream font-semibold hover:bg-sage-dark transition-all shadow-sm flex items-center justify-center gap-2">
+              <span>Enviar solicitud de cita</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </form>
+
+          <!-- Tarjeta de información de contacto y horarios -->
+          <aside class="reveal lg:col-span-4 bg-sage text-cream rounded-3xl p-7 sm:p-8 shadow-soft space-y-6">
+            <div>
+              <h3 class="font-serif text-2xl font-semibold">Información de consulta</h3>
+              <p class="text-cream/80 text-sm mt-1.5">Atención con cita previa en modalidad presencial y online.</p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-semibold">Horarios de atención</p>
+                  <p class="text-cream/80 mt-0.5">Lunes a Viernes: 09:00 – 13:30 y 15:00 – 19:30</p>
+                  <p class="text-cream/80">Sábados: 09:30 – 13:00 (solo online)</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <p class="font-semibold">Correo electrónico</p>
+                  <p class="text-cream/80 mt-0.5">consulta@draelenavaldes.ejemplo</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-semibold">Dirección de consulta (editable)</p>
+                  <p class="text-cream/80 mt-0.5">Av. del Parque 240, Consultorio 3B, Centro Médico Salud Integral</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-white/15">
+              <p class="text-xs text-cream/75 leading-relaxed">
+                ¿Tienes una urgencia médica? Este sitio no atiende emergencias. Acude siempre a tu centro de salud más cercano.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="bg-charcoal text-cream/80 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-sage flex items-center justify-center text-cream">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21c0-6 4-10 9-11-1 5-5 9-9 11Z" />
+                <path d="M12 21c0-6-4-10-9-11 1 5 5 9 9 11Z" />
+                <path d="M12 21V3" />
+              </svg>
+            </div>
+            <span class="font-serif text-xl font-semibold text-cream">Dra. Elena Valdés</span>
+          </div>
+          <p class="text-sm text-cream/70 max-w-sm leading-relaxed">
+            Dietología y Nutrición Clínica basada en evidencia. Acompañamiento médico cercano para transformar tu salud a través de hábitos reales.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-sm font-semibold text-cream uppercase tracking-wider mb-3">Enlaces rápidos</h4>
+          <ul class="grid grid-cols-2 gap-2 text-sm">
+            <li><a href="#inicio" class="hover:text-terracotta transition-colors">Inicio</a></li>
+            <li><a href="#sobre-mi" class="hover:text-terracotta transition-colors">Sobre mí</a></li>
+            <li><a href="#servicios" class="hover:text-terracotta transition-colors">Servicios</a></li>
+            <li><a href="#metodologia" class="hover:text-terracotta transition-colors">Metodología</a></li>
+            <li><a href="#calculadora" class="hover:text-terracotta transition-colors">Calculadora</a></li>
+            <li><a href="#contacto" class="hover:text-terracotta transition-colors">Agendar Cita</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-sm font-semibold text-cream uppercase tracking-wider mb-3">Redes sociales</h4>
+          <div class="flex items-center gap-3">
+            <a href="#contacto" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center text-cream transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#contacto" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center text-cream transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#contacto" aria-label="Correo" class="w-10 h-10 rounded-full bg-white/10 hover:bg-terracotta flex items-center justify-center text-cream transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-cream/60">
+        <p>© <span id="current-year"></span> Dra. Elena Valdés — Dietología y Nutrición Clínica. Todos los derechos reservados.</p>
+        <p>Contenido con fines informativos. No sustituye el diagnóstico ni tratamiento médico individual.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE CONFIRMACIÓN DE CITA ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl border border-sage/15 relative">
+      <div class="w-12 h-12 rounded-2xl bg-sage-soft text-sage flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 id="modal-title" class="font-serif text-2xl font-semibold text-charcoal">Solicitud recibida</h3>
+      <p class="text-sm text-charcoal/75 mt-1.5">
+        Gracias por escribirnos. Hemos registrado tu solicitud con los siguientes datos y te contactaremos a la brevedad para confirmar tu cita:
+      </p>
+
+      <div id="modal-summary" class="mt-5 p-4 rounded-2xl bg-cream border border-sage/10 text-sm space-y-2 text-charcoal/85"></div>
+
+      <div class="mt-6 flex justify-end">
+        <button id="close-modal-btn" type="button" class="px-6 py-2.5 rounded-full bg-sage text-cream font-semibold text-sm hover:bg-sage-dark transition-colors">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERACTIVOS ==================== -->
+  <script>
+    // Año actual en el footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 1. Menú móvil desplegable
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+      });
+    });
+
+    // 2. Animaciones suaves al hacer scroll (IntersectionObserver)
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach(el => observer.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('visible'));
+    }
+
+    // 3. Preselección de servicio desde las tarjetas
+    function selectService(serviceName) {
+      const areaSelect = document.getElementById('book-area');
+      const contactSection = document.getElementById('contacto');
+      if (areaSelect) {
+        areaSelect.value = serviceName;
+      }
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 4. Calculadora de Orientación Nutricional (IMC + Mifflin-St Jeor)
+    const calcForm = document.getElementById('calc-form');
+    function updateCalculator() {
+      const sex = document.getElementById('calc-sex').value;
+      const age = parseFloat(document.getElementById('calc-age').value);
+      const weight = parseFloat(document.getElementById('calc-weight').value);
+      const heightCm = parseFloat(document.getElementById('calc-height').value);
+      const activity = parseFloat(document.getElementById('calc-activity').value);
+
+      if (!age || !weight || !heightCm || age <= 0 || weight <= 0 || heightCm <= 0) return;
+
+      const heightM = heightCm / 100;
+      const bmi = weight / (heightM * heightM);
+
+      // Ecuación de Mifflin-St Jeor
+      const bmr = sex === 'male'
+        ? (10 * weight) + (6.25 * heightCm) - (5 * age) + 5
+        : (10 * weight) + (6.25 * heightCm) - (5 * age) - 161;
+      const tdee = Math.round(bmr * activity);
+
+      // Categoría y posición en la barra (escala visual de 15 a 38)
+      let category = 'Peso saludable';
+      let badgeClass = 'bg-sage-soft text-sage';
+      if (bmi < 18.5) {
+        category = 'Bajo peso';
+        badgeClass = 'bg-sky-100 text-sky-800';
+      } else if (bmi < 25) {
+        category = 'Peso saludable';
+        badgeClass = 'bg-sage-soft text-sage';
+      } else if (bmi < 30) {
+        category = 'Sobrepeso';
+        badgeClass = 'bg-amber-100 text-amber-800';
+      } else {
+        category = 'Obesidad';
+        badgeClass = 'bg-terracotta-soft text-terracotta-dark';
+      }
+
+      const clampedBmi = Math.min(Math.max(bmi, 15), 38);
+      const percent = ((clampedBmi - 15) / (38 - 15)) * 100;
+
+      document.getElementById('res-bmi').textContent = bmi.toFixed(1);
+      const catEl = document.getElementById('res-bmi-cat');
+      catEl.textContent = category;
+      catEl.className = `inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeClass}`;
+      document.getElementById('res-kcal').textContent = tdee.toLocaleString('es-ES');
+      document.getElementById('bmi-marker').style.left = `${percent}%`;
+    }
+
+    calcForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      updateCalculator();
+    });
+    // Cálculo inicial al cargar
+    updateCalculator();
+
+    // 5. Acordeón interactivo FAQ
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        item.setAttribute('data-open', String(!isOpen));
+      });
+    });
+
+    // 6. Validación del formulario de reserva y modal de confirmación
+    const bookingForm = document.getElementById('booking-form');
+    const formError = document.getElementById('form-error');
+    const confirmModal = document.getElementById('confirm-modal');
+    const modalSummary = document.getElementById('modal-summary');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+
+      const name = document.getElementById('book-name').value.trim();
+      const email = document.getElementById('book-email').value.trim();
+      const phone = document.getElementById('book-phone').value.trim();
+      const mode = document.getElementById('book-mode').value;
+      const area = document.getElementById('book-area').value;
+      const time = document.getElementById('book-time').value;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !phone) {
+        formError.textContent = 'Por favor, completa tu nombre, correo electrónico y teléfono.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      if (!emailRegex.test(email)) {
+        formError.textContent = 'Por favor, ingresa un correo electrónico válido.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      // Poblar resumen de forma segura usando nodos de texto
+      modalSummary.innerHTML = '';
+      const rows = [
+        ['Paciente', name],
+        ['Correo', email],
+        ['Teléfono', phone],
+        ['Modalidad', mode],
+        ['Área', area],
+        ['Horario preferido', time]
+      ];
+      rows.forEach(([label, value]) => {
+        const p = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = `${label}: `;
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(value));
+        modalSummary.appendChild(p);
+      });
+
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+      bookingForm.reset();
+    });
+
+    function closeModal() {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !confirmModal.classList.contains('hidden')) closeModal();
+    });
+  </script>
+</body>
+</html>
